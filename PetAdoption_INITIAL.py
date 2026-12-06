@@ -46,10 +46,10 @@ class Dog(Pet):
     super().__init__(name, species, price)
 
   def trick(self):
-    return(f"{self.__name} barks and shakes your hand!")
+    return(f"{self.name} barks and shakes your hand!")
 
   def feed(self):
-    return(f"{self.__name} is eating dog food.") 
+    return(f"{self.name} is eating dog food.") 
 
 # Cat Subclass
 class Cat(Pet): 
@@ -57,10 +57,10 @@ class Cat(Pet):
     super().__init__(name, species, price)
 
   def trick(self):
-    return(f"{self.__name} meows and rolls on the ground!")
+    return(f"{self.name} meows and rolls on the ground!")
 
   def feed(self):
-    return(f"{self.__name} is eating tuna.") 
+    return(f"{self.name} is eating tuna.") 
 
 # Owner Class
 class Owner:
@@ -121,15 +121,19 @@ def Main():
         print("4. View Adopted Pets")
         print("5. Exit\n")
 
-        choice = str(input("Please make a selection: "))
+        choice = str(input("Please make a selection (1-5): "))
 
+        # CHOICE 1 --------------------------------------------------------------------------
         if choice == "1":
           print("\n________________________________________")
           print("Please follow the steps to set up your account.\n")
+
+          # Name ====
           name = input("What's your name?\n:: ")
 
           while True:
-            try: 
+
+              # Budget ====
               budget = int(input("\nPlease input your budget for this experience.\n:: "))
 
               if 0 <= budget < 1500: 
@@ -148,10 +152,7 @@ def Main():
                 print("Invalid input. Please try again.")
                 continue
 
-            except ValueError: 
-              print("Please input a valid datatype.")
-              continue
-
+        # CHOICE 2 --------------------------------------------------------------------------
         elif choice == "2":
           print("________________________________________\n")
           if User.name == None:
@@ -169,13 +170,14 @@ def Main():
             print("=====CERTIFICATE OF ADOPTION=====")
             print(f"This document declares {User.name} a proud furparent of the following pets:\n")
             for pet in User.pets:
-              print(f"{pet.name} --- {pet.species}").upper()
-            print("\nThis 8th of December, 2026.")
+              print(f"{pet.name} --- {pet.species}".upper())
+            print("\nThis 8th of December, 2026.\n")
             print("Signed: ")
             print("GO, H.A.\nPLOTEA, F.L.\nMARGARICO, P.A.")
 
           continue
 
+        # CHOICE 3 --------------------------------------------------------------------------
         elif choice == "3":
           print("________________________________________\n")
           if User.name == None :
@@ -185,68 +187,83 @@ def Main():
           else:
             pass  
 
-          i = 1
           print("\n=====PET SHELTER=====")
           print("NAME — SPECIES — PRICE\n")
+          i = 1
           for Pets in Pet_Inventory:
             print(f"{i}. {Pets.name} - {Pets.species} - {Pets.price}")
             i += 1
 
-          while True:
-            print("\n\nWould you like to")
-            print("A) Adopt a pet")
-            print("B) Exit")
-            selection = str(input(":: "))
-            print("________________________________________\n")
+          try:
+            while True:
+              print("\n\n________________________________________")
+              print("Would you like to")
+              print("A) Adopt a pet")
+              print("B) Exit")
+              selection = input(":: ")
+              print("________________________________________\n")
 
-            if selection == "A":
-              choice = int(input("\nPlease select a pet of your liking: "))
-              if choice <= 0 or choice > 7 :
+              if selection == "A":
+                choice = int(input("\nPlease select a pet of your liking: "))
+                if choice <= 0 or choice > len(Pet_Inventory) :
+                  print("Please make a valid selection.")
+                  print("________________________________________\n")
+                  continue
+
+                elif Pet_Inventory[choice-1].price > User.budget or User.budget == 0:
+                  print("You cannot afford this pet.")
+                  print("________________________________________\n")
+                  continue
+
+                else:
+                  pass
+
+                print(f"\nYou chose {Pet_Inventory[choice-1].name}!")
+                print(f"{Pet_Inventory[choice-1].name} is a/an {Pet_Inventory[choice-1].species}.")
+                print(f"{Pet_Inventory[choice-1].name} costs P{Pet_Inventory[choice-1].price}.")
+
+                confirmation = str(input(f"\nDo you, {User.name}, solemnly swear to...\n1) Feed {Pet_Inventory[choice-1].name} regularly\n2) Play with {Pet_Inventory[choice-1].name} regularly\n3) Refrain from physically abusing {Pet_Inventory[choice-1].name}\n...as his/her owner and guardian?\n\n(Y/N) :: "))
+                
+                if confirmation == "Y":
+                  User.adopt_pet(Pet_Inventory[choice-1])
+                  User.pets.append(Pet_Inventory[choice-1])
+                  Pet_Inventory.remove(Pet_Inventory[choice-1])
+                  print(f"Congrats! You have successfully adopted {Pet_Inventory[choice-1].name}.")
+                  print(f"Remaining budget: P{User.budget:.2f}")
+                  print("________________________________________")
+                  print("________________________________________\n")
+                  print("====Remaining Pets====")
+                  print("NAME — SPECIES — PRICE\n")
+                  i = 1
+                  for Pets in Pet_Inventory:
+                    print(f"{i}. {Pets.name} - {Pets.species} - {Pets.price}")
+                    i += 1
+                  continue
+
+                elif confirmation == "N":
+                  print("\nReturning to choices...")
+                  print("________________________________________\n")
+                  continue
+
+                else:
+                  print("Please give a valid input.")
+                  continue
+
+              elif selection == "B":
+                print("\nReturning to menu...")
+                print("________________________________________\n")
+                break
+
+              else:
                 print("Please make a valid selection.")
                 print("________________________________________\n")
                 continue
 
-              elif Pet_Inventory[choice-1].price > User.budget:
-                print("You cannot afford this pet.")
-                print("________________________________________\n")
-                continue
+          except ValueError:
+            print("Please input a valid datatype.")
+            continue
 
-              else:
-                pass
-
-              print(f"\nYou chose {Pet_Inventory[choice-1].name}!")
-              print(f"{Pet_Inventory[choice-1].name} is a/an {Pet_Inventory[choice-1].species}.")
-              print(f"{Pet_Inventory[choice-1].name} costs P{Pet_Inventory[choice-1].price}.")
-
-              confirmation = str(input(f"\nDo you, {User.name}, solemnly swear to...\n1) Feed {Pet_Inventory[choice-1].name} regularly\n2) Play with {Pet_Inventory[choice-1].name} regularly\n3) Refrain from physically abusing {Pet_Inventory[choice-1].name}\n...as his/her owner and guardian?\n\n(Y/N) :: "))
-              
-              if confirmation == "Y":
-                User.adopt_pet(Pet_Inventory[choice-1])
-                User.pets.append(Pet_Inventory[choice-1])
-                print(f"Congrats! You have successfully adopted {Pet_Inventory[choice-1].name}.")
-                print(f"Remaining budget: P{User.budget:.2f}")
-                print("________________________________________")
-                continue
-
-              elif confirmation == "N":
-                print("\nReturning to choices...")
-                print("________________________________________\n")
-                continue
-
-              else:
-                print("Please give a valid input.")
-                continue
-
-            elif selection == "B":
-              print("\nReturning to menu...")
-              print("________________________________________\n")
-              break
-
-            else:
-              print("Please make a valid selection.")
-              print("________________________________________\n")
-              continue
-
+        # CHOICE 4 --------------------------------------------------------------------------
         elif choice == "4":
           print("________________________________________\n")
 
@@ -254,30 +271,30 @@ def Main():
             print("You have not set up your account yet. Please select 1.\n")
             continue
 
-          else:
+          elif len(User.pets) == 0:
+            print("You do not have any pets yet. Proceed to the Pet Shelter to adopt pets.\n")
             pass
 
-          if len(User.pets) == 0:
-            print("You do not have any pets yet. Proceed to the Pet Shelter to adopt pets.\n")
-            continue
-
           elif len(User.pets) > 0:
-            continue
+            pass
           
           print(f"====={User.name}'s Pets=====")
+          i = 0
           for pet in User.pets:
-            i = 0
             print(f"{i}. {pet.name} - {pet.species}")
             i += 1
 
-          decision = input("\n1) Feed Pets\n 2) Play with Pets\n3) Exit\n::")
+          decision = input("\n1) Feed Pets\n2) Play with Pets\n3) Exit\n:: ")
           if decision == "1":
             for pet in User.pets:
               feeding = input(f"Feed {pet.name}? (Y/N) :: ")
+
               if feeding == "Y":
                 print(f"{pet.feed()}\n")
+
               elif feeding == "N":
                 pass
+
               else:
                 print("Please make a valid selection.")
                 continue
@@ -299,15 +316,18 @@ def Main():
           else:
             print("Please make a valid selection.")
 
+       # CHOICE 5 --------------------------------------------------------------------------
         elif choice == "5":
           print("________________________________________\n")
           print("Thank you for choosing PETCARE! See you soon!")
           break
 
         else:
-          print("\nPlease input a valid choice. (1-4 only)\n\n")
+          print("\nPlease input a valid choice. (1-5 only)\n\n")
+          continue
           
   except ValueError:
     print("Please input a valid datatype.")
+
 
 Main()
