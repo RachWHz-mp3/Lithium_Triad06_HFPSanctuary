@@ -134,7 +134,8 @@ def Main():
 
               if 0 <= budget < 1500: 
                 print("You are unable to afford the pets in our shop. Please return when you have at least P1500.\n")
-                continue 
+                print("________________________________________\n")
+                break
 
               elif budget >= 1500:
                 User = Owner(name, budget)
@@ -204,23 +205,28 @@ def Main():
                 print("Please make a valid selection.")
                 print("________________________________________\n")
                 continue
+
+              elif Pet_Inventory[choice-1].price > User.budget:
+                print("You cannot afford this pet.")
+                print("________________________________________\n")
+                continue
+
               else:
                 pass
+
               print(f"\nYou chose {Pet_Inventory[choice-1].name}!")
               print(f"{Pet_Inventory[choice-1].name} is a/an {Pet_Inventory[choice-1].species}.")
               print(f"{Pet_Inventory[choice-1].name} costs P{Pet_Inventory[choice-1].price}.")
 
               confirmation = str(input(f"\nDo you, {User.name}, solemnly swear to...\n1) Feed {Pet_Inventory[choice-1].name} regularly\n2) Play with {Pet_Inventory[choice-1].name} regularly\n3) Refrain from physically abusing {Pet_Inventory[choice-1].name}\n...as his/her owner and guardian?\n\n(Y/N) :: "))
+              
               if confirmation == "Y":
                 User.adopt_pet(Pet_Inventory[choice-1])
                 User.pets.append(Pet_Inventory[choice-1])
                 print(f"Congrats! You have successfully adopted {Pet_Inventory[choice-1].name}.")
                 print(f"Remaining budget: P{User.budget:.2f}")
-                print("________________________________________\n")
+                print("________________________________________")
                 continue
-
-              elif Pet_Inventory[choice-1].price > User.budget:
-                print("You cannot afford this pet.")
 
               elif confirmation == "N":
                 print("\nReturning to choices...")
@@ -250,6 +256,13 @@ def Main():
 
           else:
             pass
+
+          if len(User.pets) == 0:
+            print("You do not have any pets yet. Proceed to the Pet Shelter to adopt pets.\n")
+            continue
+
+          elif len(User.pets) > 0:
+            continue
           
           print(f"====={User.name}'s Pets=====")
           for pet in User.pets:
