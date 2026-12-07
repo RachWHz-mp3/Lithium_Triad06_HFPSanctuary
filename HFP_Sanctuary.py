@@ -114,7 +114,7 @@ def Main():
   try:
     User = Owner(name=None, budget=None)
     while True: 
-        print("\n=======PETCARE=======\n")
+        print("\n=======H.F.P Sanctuary=======\n")
         print("1. Sign In")
         print("2. Print Adoption Certificate")
         print("3. Browse Pet Shelter")
@@ -342,7 +342,7 @@ def Main():
        # CHOICE 5 --------------------------------------------------------------------------
         elif choice == "5":
           print("________________________________________\n")
-          print("Thank you for choosing PETCARE! See you soon!")
+          print("Thank you for choosing H.F.P Sanctuary! See you soon!")
           break
 
         else:
