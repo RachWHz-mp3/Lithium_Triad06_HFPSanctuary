@@ -128,12 +128,34 @@ def Main():
           print("\n________________________________________")
           print("Please follow the steps to set up your account.\n")
 
-          # Name ====
-          name = input("What's your name?\n:: ")
+          while True:
+            name = input("What's your name?\n:: ")
+
+            if len(name) == 0:
+              print("Name cannot be empty.\n")
+              continue
+
+            elif len(name) < 3 :
+              print("Too short! Please try again.\n")
+              continue 
+
+            elif len(name) > 20 :
+              print("Too long! Please try again.\n")
+              continue
+
+            elif name.isdigit():
+              print("Name cannot be a number.\n")
+              continue
+
+            elif 3 <= len(name) <=20 :
+              break
+
+            else:
+              print("Please input a valid name.\n")
+              continue
 
           while True:
 
-              # Budget ====
               budget = int(input("\nPlease input your budget for this experience.\n:: "))
 
               if 0 <= budget < 1500: 
@@ -279,7 +301,7 @@ def Main():
             pass
           
           print(f"====={User.name}'s Pets=====")
-          i = 0
+          i = 1
           for pet in User.pets:
             print(f"{i}. {pet.name} - {pet.species}")
             i += 1
@@ -287,7 +309,7 @@ def Main():
           decision = input("\n1) Feed Pets\n2) Play with Pets\n3) Exit\n:: ")
           if decision == "1":
             for pet in User.pets:
-              feeding = input(f"Feed {pet.name}? (Y/N) :: ")
+              feeding = input(f"\nFeed {pet.name}? (Y/N) :: ")
 
               if feeding == "Y":
                 print(f"{pet.feed()}\n")
@@ -297,7 +319,7 @@ def Main():
 
               else:
                 print("Please make a valid selection.")
-                continue
+                break
 
           elif decision == "2":
             for pet in User.pets:
@@ -307,14 +329,15 @@ def Main():
               elif playing == "N":
                 pass
               else:
-                print("Please make a valid selection.")
-                continue
+                print("\nPlease make a valid selection.")
+                break
           
           elif decision == "3":
             continue
 
           else:
             print("Please make a valid selection.")
+            continue
 
        # CHOICE 5 --------------------------------------------------------------------------
         elif choice == "5":
