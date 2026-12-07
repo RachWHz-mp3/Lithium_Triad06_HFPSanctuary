@@ -225,10 +225,10 @@ def Main():
                 confirmation = str(input(f"\nDo you, {User.name}, solemnly swear to...\n1) Feed {Pet_Inventory[choice-1].name} regularly\n2) Play with {Pet_Inventory[choice-1].name} regularly\n3) Refrain from physically abusing {Pet_Inventory[choice-1].name}\n...as his/her owner and guardian?\n\n(Y/N) :: "))
                 
                 if confirmation == "Y":
+                  print(f"Congrats! You have successfully adopted {Pet_Inventory[choice-1].name}.")
                   User.adopt_pet(Pet_Inventory[choice-1])
                   User.pets.append(Pet_Inventory[choice-1])
                   Pet_Inventory.remove(Pet_Inventory[choice-1])
-                  print(f"Congrats! You have successfully adopted {Pet_Inventory[choice-1].name}.")
                   print(f"Remaining budget: P{User.budget:.2f}")
                   print("________________________________________")
                   print("________________________________________\n")
