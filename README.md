@@ -1,19 +1,27 @@
 # Happy Furry Pet Sanctuary! 🏠⭐
-## A home where you find the perfect furry friend 🐕
+## A program to help you care for your beloved furry friend! 🐕
 ### By: Lithium Triad 6: Go, Margarico, Plotea
 
 # 🎯: Description 
-In this program, you get the chance of adopting a furry friend from the H.F.P Sanctuary! 💝
-Choose between our variety of cute and lovable cats and dogs waiting for your love and comfort 😿
+Our program is designed to simulate pet ownership. This is to remind all our beloved fur parents of their responsibilities to care for their pets. Our program also allows for organized and responsible adoption processes to promote orderliness and proper management 😿
+
+We aim to promote responsibility and foster a healthy parenting mindset for pet owners!💝
 
 # 🎯: Instructions
-1) Log-in using the official website
-2) Look through the list and input the ID of the pet you wish to adopt
-3) Click the choice to accept an adoption certificate and you will be given an online
-   copy through your email and a hard copy when you visit the sanctuary
-4) Take note of the details given to you about your furry friend and when to pick them up at the center
+Once you start the program, select one of the five inputs. 
 
- ### Congratulations! You got yourself a new friend for life!👩‍❤️‍💋‍👩
+⭐- Selecting number 1 allows you to set up account details, including your name and budget for the current experience. This step is mandatory before you proceed.
+  
+⭐- Selecting number two
+allows you to print a certificate of adoption that contains your pets' names and breeds. 
+
+⭐- Selecting number 3 allows you to view the pet shelter and adopt pets.
+
+⭐- Selecting number 4 allows you to view your adopted pets and interact with them meaningfully by feeding and playing with them.
+
+⭐- Selecting number 5 quits the program.
+
+ ### Remember to take care of your pets! A happy pet, no stress, best bet👩‍❤️‍💋‍👩
 
 
  _______________________________________________________________________________________________
