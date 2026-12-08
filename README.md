@@ -12,8 +12,7 @@ Once you start the program, select one of the five inputs.
 
 ⭐- Selecting number 1 allows you to set up account details, including your name and budget for the current experience. This step is mandatory before you proceed.
   
-⭐- Selecting number two
-allows you to print a certificate of adoption that contains your pets' names and breeds. 
+⭐- Selecting number 2 allows you to print a certificate of adoption that contains your pets' names and breeds. 
 
 ⭐- Selecting number 3 allows you to view the pet shelter and adopt pets.
 
